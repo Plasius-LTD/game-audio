@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Portable playback admission policy with remote flags, mixer snapshots, bounded voices, deadlines, duplicate/cooldown suppression, speech interruption, spatial parameters and privacy-safe telemetry for tasks #1, #2 and #3.
+
 - **Added**
   - (placeholder)
 

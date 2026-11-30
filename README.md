@@ -1,5 +1,23 @@
 # @plasius/game-audio
 
+## Playback Policy
+
+`createGameAudioPolicy({ flags, maximumVoices })` admits commands without browser APIs.
+Pass fresh stored rollout decisions with `setFlags`; missing flags fail closed.
+`plan(command, nowEpochMs)` reserves a voice on `ready`. Release it on completion,
+load failure, stop, or cancellation. A `deferred` dialogue decision can be retried
+by the host after the current utterance ends. The host owns a bounded queue.
+`replace` returns the speech command IDs to cancel before playback.
+
+Commands accept loop/offset/fade, transition IDs, cooldown, spatial gain/filter/pan,
+and caption/visual/haptic fallbacks. Transition IDs make active music updates
+idempotent. Stop/pause/resume transport remains adapter-owned. Speech metadata
+accepts `@plasius/ai-speech` playable references, speaker/voice/language IDs and
+subtitle cue references without provider credentials or synthesis requests.
+`snapshot()`, `setVolume()` and `setMuted()` provide portable mixer policy.
+`createAudioTelemetry()` selects only command ID, asset ID, category and status;
+do not put private content into identifiers.
+
 [![npm version](https://img.shields.io/npm/v/@plasius/game-audio.svg)](https://www.npmjs.com/package/@plasius/game-audio)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Plasius-LTD/game-audio/ci.yml?branch=main&label=build&style=flat)](https://github.com/Plasius-LTD/game-audio/actions/workflows/ci.yml)
 [![coverage](https://img.shields.io/codecov/c/github/Plasius-LTD/game-audio)](https://codecov.io/gh/Plasius-LTD/game-audio)
