@@ -48,6 +48,99 @@ console.log(packageDescriptor.packageName === GAME_AUDIO_PACKAGE);
 console.log(packageDescriptor.featureFlagId === GAME_AUDIO_FEATURE_FLAG_ID);
 ```
 
+## Playback and world emitters
+
+Commands remain portable data. The browser adapter owns decoding, scheduling and
+the audio graph; the spatial adapter queries the same collision world as the
+renderer. Speech uses the existing `tts` or `dialogue` category. Music, ambient
+loops, local effects and interface sounds retain their existing categories and
+default buses.
+
+```ts
+import {
+  getDefaultGameAudioBus,
+  getGameAudioPriorityRank,
+  isGameAudioCommand,
+  type PlayGameAudioCommand,
+} from "@plasius/game-audio";
+
+const greeting: PlayGameAudioCommand = {
+  type: "play",
+  commandId: "blacksmith-greeting-1",
+  category: "dialogue",
+  priority: "important",
+  issuedAtEpochMs: Date.now(),
+  asset: {
+    assetId: "blacksmith-greeting",
+    kind: "buffer",
+    uri: "/audio/blacksmith-greeting.ogg",
+    mimeType: "audio/ogg",
+    channels: 1,
+    sampleRateHz: 48_000,
+  },
+  caption: "The blacksmith calls from behind the door.",
+  playback: { volume: 0.8, fadeInSeconds: 0.02, reverbSend: 0.2 },
+  spatial: {
+    emitterId: "blacksmith",
+    position: [12, 1.7, -4],
+    orientation: [0, 0, -1],
+    refDistanceMeters: 1,
+    maxDistanceMeters: 80,
+    occlusion: true,
+  },
+};
+
+if (isGameAudioCommand(greeting)) {
+  const bus = greeting.bus ?? getDefaultGameAudioBus(greeting.category);
+  const priority = getGameAudioPriorityRank(greeting.priority);
+  // Forward the command to the selected runtime with its bus and admission policy.
+}
+```
+
+All new properties are optional. Existing play and stop commands remain valid.
+Omit `spatial` for music beds, interface sounds and non-diegetic narration; provide
+it for sounds emitted from the game world. `GameAudioVector3` is a readonly
+`[x, y, z]` tuple, right handed with +Y up and the ground in the XZ plane. Position
+values are in collision-world units. Runtime integration must explicitly supply
+the world-to-metre conversion; distance settings below already use metres.
+
+| Contract | Optional fields and validation |
+| --- | --- |
+| `GameAudioPlaybackOptions` | `volume` and `reverbSend`: [0, 1]; `loop`: boolean; `playbackRate`: [0.25, 4]; `startDelaySeconds` and `fadeInSeconds`: [0, 60]; `offsetSeconds` and `loopStartSeconds`: [0, 86400]; `durationSeconds`: (0, 86400]; `loopEndSeconds`: greater than the loop start and at most 86400. |
+| `GameAudioEmitter` | Required finite `position` tuple; optional `emitterId`, non-zero finite `orientation`, positive `refDistanceMeters` and `maxDistanceMeters`, `rolloffFactor`: [0, 10], cone angles: [0, 360] degrees, `coneOuterGain`: [0, 1], and boolean `occlusion`. Maximum distance and outer angle must not be below their supplied reference/inner values. |
+| `GameAudioAssetRef` | Optional `mimeType` (1–128 characters), `durationSeconds` (0–86400, exclusive of zero), integer `channels` (1–32), and integer `sampleRateHz` (8000–384000). Existing optional URI (1–2048 characters) and content hash (1–256 characters) remain portable. |
+| `PlayGameAudioCommand.caption` | Optional user-facing caption, at most 4000 characters; render it as text and keep it out of telemetry. |
+
+`startDelaySeconds` is relative to the audio clock after asset readiness. It does
+not synchronize independently loaded stems; schedule those from one runtime audio
+clock after preloading. `durationSeconds` is the amount of source content to play.
+`reverbSend` is an authored send to a shared room impulse response; the core does
+not synthesize or trace reflections. Optional asset metadata is descriptive and
+does not replace checks against the decoded asset.
+
+`isGameAudioCommand(unknown)` validates known fields without mutation, asset
+loading, network requests or browser globals. Unknown fields are tolerated for
+forward compatibility. URI resolution and protocol restrictions belong to the
+runtime, so core validation accepts engine-local URIs such as `asset://`. Snapshot
+commands before retaining them across asynchronous work if other code can mutate
+the input. `getGameAudioPriorityRank` orders `background`, `normal`, `important`,
+and `critical` as 0, 1, 2, and 3 respectively; it does not itself steal voices or
+apply ducking.
+
+## Delivery status and rollout
+
+The host remains the source of truth for remote flag evaluation. Core validation
+continues to work when `game.audio.foundation.enabled` is off; a playback runtime
+must honor the evaluated flag and stop/disable playback on rollback. No product
+access capability is introduced by these data contracts.
+
+This implementation covers the collision-aware playback contract slice of
+[Task #1](https://github.com/Plasius-LTD/game-audio/issues/1). Queue policy, bus
+snapshots, preference persistence, cooldown policy and telemetry remain separate
+acceptance criteria; local validation does not imply package release or full Task
+completion. See the [scoped design](./docs/design/collision-aware-playback-contracts.md)
+and [ADR 0003](./docs/adrs/adr-0003-collision-aware-playback-contracts.md).
+
 ## Development
 
 ```bash
