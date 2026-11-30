@@ -7,7 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Optional playback, world emitter, caption and technical asset metadata
+    contracts for speech, music, ambience and localized effects.
+  - Runtime command validation and a stable priority ordering helper, with
+    backwards-compatible play/stop shapes and unchanged bus/category names.
 
 - **Changed**
   - (placeholder)
