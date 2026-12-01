@@ -2,7 +2,7 @@
 
 ## Playback Policy
 
-`createGameAudioPolicy({ flags, maximumVoices })` admits commands without browser APIs.
+`createGameAudioPolicy({ flags, maximumVoices, maximumVoicesByBus })` admits commands without browser APIs.
 Pass fresh stored rollout decisions with `setFlags`; missing flags fail closed.
 `plan(command, nowEpochMs)` reserves a voice on `ready`. Release it on completion,
 load failure, stop, or cancellation. A `deferred` dialogue decision can be retried
@@ -11,12 +11,39 @@ by the host after the current utterance ends. The host owns a bounded queue.
 
 Commands accept loop/offset/fade, transition IDs, cooldown, spatial gain/filter/pan,
 and caption/visual/haptic fallbacks. Transition IDs make active music updates
-idempotent. Stop/pause/resume transport remains adapter-owned. Speech metadata
+idempotent. Typed global pause/resume, `update-bus` and `update-snapshot`
+commands share the portable command union; adapters still own their execution.
+Use `reduceGameAudioMixerSnapshot` to validate a complete preference update before
+applying it. Repeated named snapshots are no-ops, and invalid values never cause
+partial preference mutation. Exhaustive adapter command handlers must account
+for these additional union members. Speech metadata
 accepts `@plasius/ai-speech` playable references, speaker/voice/language IDs and
 subtitle cue references without provider credentials or synthesis requests.
 `snapshot()`, `setVolume()` and `setMuted()` provide portable mixer policy.
-`createAudioTelemetry()` selects only command ID, asset ID, category and status;
-do not put private content into identifiers.
+`createAudioTelemetry()` retains its four-field default. Opt into bounded speech
+IDs/language with `{ includeSpeechMetadata: true, reasonCode: "master-muted" }`;
+unknown reason codes and malformed IDs/languages are omitted/redacted. Caption
+text, URLs, positions and provider secrets are never copied. Do not put private
+content into identifiers.
+
+Higher-priority voices can displace lower-priority voices within global/per-bus
+limits; equal-priority warnings are not displaced. `getGameAudioDuckingGain`
+provides shared speech/critical-gameplay ducking without masking critical/System
+cues. Apply `GAME_AUDIO_REDUCED_INTENSITY_VOLUMES` through normal volume controls
+for a conservative host preset.
+
+`GameAudioMusicState` describes up to eight authored music/ambient layers,
+regional identity and bounded transition time. Validate it with
+`validateGameAudioMusicState` before mutating an adapter. Spatial hints now
+include separate distance gain, spread and reverb-send fields so adapters can
+disable obstacle filtering without losing basic distance behavior.
+
+`createGameAudioSystemCue` builds notification, warning, invalid-action, cooldown,
+achievement, diagnostic and Player System commands. It requires a caption,
+visual, haptic or persistent fallback and supplies bounded cooldown and
+conservative gain defaults. Warning priority does not bypass master mute.
+
+Protocol design: [mixer commands](docs/design/mixer-command-protocol.md).
 
 [![npm version](https://img.shields.io/npm/v/@plasius/game-audio.svg)](https://www.npmjs.com/package/@plasius/game-audio)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Plasius-LTD/game-audio/ci.yml?branch=main&label=build&style=flat)](https://github.com/Plasius-LTD/game-audio/actions/workflows/ci.yml)
