@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Apply the music rollout flag to regional ambience as well as score playback
+  (Story Plasius-LTD/plasius-ltd-site#896, Task #3).
+
 - **Added**
   - (placeholder)
 

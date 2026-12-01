@@ -1,5 +1,9 @@
 # @plasius/game-audio
 
+Regional `ambient` and `music` commands both require the remotely evaluated
+`game.audio.music.enabled` decision, in addition to foundation. Music rollback
+therefore disables the complete authored score/ambience state.
+
 ## Playback Policy
 
 `createGameAudioPolicy({ flags, maximumVoices, maximumVoicesByBus })` admits commands without browser APIs.
