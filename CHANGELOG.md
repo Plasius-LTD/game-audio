@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - **Added**
+  - Portable mixer transport/bus/snapshot commands, atomic idempotent preference reduction, authored music layers, per-bus priority admission and shared ducking/reduced-intensity contracts (#41).
+  - Opt-in whitelisted speech telemetry metadata, bounded reason codes and identifier/enum redaction without raw speech, URLs or positions (#42).
+  - Typed System cue classes with conservative priority/gain/cooldown defaults and mandatory non-audio fallback metadata (#3).
   - (placeholder)
 
 - **Changed**
