@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.1] - 2026-12-01
+
 - Apply the music rollout flag to regional ambience as well as score playback
   (Story Plasius-LTD/plasius-ltd-site#896, Task #3).
 
@@ -243,3 +257,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [0.1.12]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.1.12
 [0.2.0]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.2.0
 [0.3.0]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.0
+[0.3.1]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.1
