@@ -7,6 +7,12 @@ const play = (commandId: string, category: PlayGameAudioCommand["category"] = "s
 });
 
 describe("audio policy", () => {
+  it("applies the remotely evaluated music flag to regional ambience", () => {
+    const policy = createGameAudioPolicy({ flags: { foundation: true, music: false } });
+    expect(policy.plan(play("ambient-off", "ambient"), 100).status).toBe("disabled");
+    policy.setFlags({ foundation: true, music: true });
+    expect(policy.plan(play("ambient-on", "ambient"), 100).status).toBe("ready");
+  });
   it("fails closed on flags and preserves fallback metadata", () => {
     const policy = createGameAudioPolicy({ flags: { foundation: false } });
     expect(policy.plan(play("disabled"), 100).status).toBe("disabled");

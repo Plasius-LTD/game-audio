@@ -211,7 +211,7 @@ export function createGameAudioPolicy(options: { flags: GameAudioFlags; maximumV
         || !Number.isFinite(volume) || volume < 0 || volume > 1
         || (command.cooldownMs !== undefined && (!Number.isFinite(command.cooldownMs) || command.cooldownMs < 0 || command.cooldownMs > 60_000))) return decision("invalid");
       const feature = command.category === "tts" || command.category === "dialogue" ? "ttsPlayback"
-        : command.category === "music" ? "music" : command.category === "system" || command.category === "ui" ? "systemSounds" : "foundation";
+        : command.category === "music" || command.category === "ambient" ? "music" : command.category === "system" || command.category === "ui" ? "systemSounds" : "foundation";
       if (flags.foundation !== true || flags[feature] !== true) return decision("disabled");
       if (muted || volume === 0) return decision("muted");
       if (command.deadlineEpochMs !== undefined && command.deadlineEpochMs <= now) return decision("expired");
