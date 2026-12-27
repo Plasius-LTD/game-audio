@@ -13,6 +13,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.4] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Preserve active voice reservations when command IDs leave the 512-entry
     retry history. Retries can no longer replace a live reservation (#52).
 
@@ -293,3 +307,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [0.3.1]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.1
 [0.3.2]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.2
 [0.3.3]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.3
+[0.3.4]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.4
