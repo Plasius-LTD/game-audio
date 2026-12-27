@@ -32,6 +32,26 @@ describe("audio policy", () => {
     expect(policy.plan(play("four"), 600).status).toBe("ready");
     expect(policy.snapshot().activeVoices).toBe(1);
   });
+  it.each([511, 512, 513, 1536])("preserves a live reservation across %i other admissions", (count) => {
+    const policy = createGameAudioPolicy({ flags: { foundation: true }, maximumVoices: 2 });
+    const held = { ...play("held"), transitionId: "original" };
+    expect(policy.plan(held, 100).status).toBe("ready");
+    for (let i = 0; i < count; i++) {
+      const other = play("other-" + i);
+      expect(policy.plan(other, 100).status).toBe("ready");
+      policy.release(other.commandId);
+    }
+
+    const retry = policy.plan(play("held"), 100);
+    expect(retry.status).toBe("duplicate");
+    expect(retry.cancelCommandIds).toEqual([]);
+    expect(policy.snapshot().activeVoices).toBe(1);
+    expect(policy.plan({ ...held, commandId: "same-transition" }, 100).status).toBe("duplicate");
+
+    policy.release("held");
+    expect(policy.snapshot().activeVoices).toBe(0);
+    expect(policy.plan(held, 100).status).toBe(count < 512 ? "duplicate" : "ready");
+  });
   it("serializes dialogue, supports interrupt and category volumes", () => {
     const policy = createGameAudioPolicy({ flags: { foundation: true, ttsPlayback: true } });
     const speech = { ...play("first", "tts"), speech: { utteranceId: "utterance", interrupt: "queue" as const } };

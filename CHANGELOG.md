@@ -13,7 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Preserve active voice reservations when command IDs leave the 512-entry
+    retry history. Retries can no longer replace a live reservation (#52).
 
 - **Security**
   - (placeholder)

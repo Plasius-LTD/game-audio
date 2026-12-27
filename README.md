@@ -13,6 +13,16 @@ load failure, stop, or cancellation. A `deferred` dialogue decision can be retri
 by the host after the current utterance ends. The host owns a bounded queue.
 `replace` returns the speech command IDs to cancel before playback.
 
+An active command ID remains reserved even after 512 other admissions.
+A retry that reaches duplicate checking returns `duplicate` without replacing
+the voice or cancelling another command. Releasing the voice leaves the
+512 most recently admitted IDs in the retry history. Once an ID is no longer
+active or in that history, normal admission rules apply again.
+
+The host evaluates `game.audio.foundation.enabled`. To roll back, disable the
+foundation in the host or restore the last verified package version. Continue
+releasing outstanding reservations on every terminal path.
+
 Commands accept loop/offset/fade, transition IDs, cooldown, spatial gain/filter/pan,
 and caption/visual/haptic fallbacks. Transition IDs make active music updates
 idempotent. Typed global pause/resume, `update-bus` and `update-snapshot`

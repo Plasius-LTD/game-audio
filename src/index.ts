@@ -215,7 +215,8 @@ export function createGameAudioPolicy(options: { flags: GameAudioFlags; maximumV
       if (flags.foundation !== true || flags[feature] !== true) return decision("disabled");
       if (muted || volume === 0) return decision("muted");
       if (command.deadlineEpochMs !== undefined && command.deadlineEpochMs <= now) return decision("expired");
-      if (seen.has(command.commandId) || (command.transitionId && [...active.values()].some(value => value.transitionId === command.transitionId))) return decision("duplicate");
+      if (active.has(command.commandId) || seen.has(command.commandId)
+        || (command.transitionId && [...active.values()].some(value => value.transitionId === command.transitionId))) return decision("duplicate");
       const speech = [...active.values()].filter(value => value.category === "tts" || value.category === "dialogue");
       const isSpeech = command.category === "tts" || command.category === "dialogue";
       if (isSpeech && speech.length && command.speech?.interrupt !== "replace") return decision(command.speech?.interrupt === "drop" ? "limited" : "deferred");
