@@ -7,6 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.4.0] - 2027-01-02
+
+- **Added**
   - Map committed consecutive ground support samples into bounded material-sensitive footstep receipts, with seeded original non-musical PCM transients (#55).
 
 - **Changed**
@@ -308,3 +322,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [0.3.2]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.2
 [0.3.3]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.3
 [0.3.4]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.3.4
+[0.4.0]: https://github.com/Plasius-LTD/game-audio/releases/tag/v0.4.0
