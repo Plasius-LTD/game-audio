@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Map committed consecutive ground support samples into bounded material-sensitive footstep receipts, with seeded original non-musical PCM transients (#55).
 
 - **Changed**
   - (placeholder)

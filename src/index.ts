@@ -373,3 +373,6 @@ export function createAudioTelemetry(command: PlayGameAudioCommand, status: Game
   if (["feature-disabled", "master-muted", "category-muted", "deadline-expired", "asset-unavailable", "speech-deferred", "interrupted", "voice-limited", "cooldown", "played"].includes(options.reasonCode ?? "")) event.reasonCode = options.reasonCode;
   return Object.freeze(event);
 }
+
+export * from "./ground-contact.js";
+export * from "./ground-contact-pcm.js";
