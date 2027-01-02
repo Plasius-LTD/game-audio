@@ -57,6 +57,27 @@ achievement, diagnostic and Player System commands. It requires a caption,
 visual, haptic or persistent fallback and supplies bounded cooldown and
 conservative gain defaults. Warning priority does not bypass master mute.
 
+## Committed Ground Contact Effects
+
+`createGroundContactCueTracker({ streamId, strideMeters, maximumTravelPerSampleMeters,
+materialCues, signal })` consumes consecutive committed physical support samples,
+not input intent or elapsed-time animation. The host supplies grounded state,
+actual position, current support contact point and an explicitly approved
+material-to-cue class map. The tracker emits a stable once-only distance receipt
+with contact position and deterministic seed. Stationary, airborne, unknown
+support, missing revisions, teleport/discontinuity, replay and cancelled streams
+do not emit cues. A new stream requires a unique host visit identity.
+
+`createGroundContactCueWave(cueClass, seed)` returns a bounded mono 24 kHz
+PCM16 WAVE byte array containing an original procedural single-shot
+non-musical grass, earth, stone or wood impact transient. It contains no
+recording, melody, provider call or music. A host can use this original
+diagnostic cue or supply its own authorized material assets; the engine
+does not infer physical support, assign material from render color, grant
+audio access, or own an audible playback device. Existing spatial and web
+adapters still own admission, attenuation, lifecycle, mute and cancellation
+of pending or playing sources.
+
 Protocol design: [mixer commands](docs/design/mixer-command-protocol.md).
 
 [![npm version](https://img.shields.io/npm/v/@plasius/game-audio.svg)](https://www.npmjs.com/package/@plasius/game-audio)
